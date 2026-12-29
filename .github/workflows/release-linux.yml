@@ -1,0 +1,46 @@
+name: release-linux
+
+on:
+  push:
+    tags:
+      - "linux-v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  release:
+    name: Publish Linux release from build artifact
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BUILD_RUN_ID: "52504087130"
+      ARTIFACT_NAME: telegram-desktop-mcp-7.5.4-linux-x64
+      ASSET: telegram-desktop-mcp-7.5.4-linux-x64.tar.gz
+    steps:
+      - name: Checkout repository (release notes)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Download build artifact
+        shell: bash
+        run: |
+          gh run download "$BUILD_RUN_ID" \
+            --repo "$GITHUB_REPOSITORY" \
+            --name "$ARTIFACT_NAME" \
+            --dir artifact
+          ls -lh artifact
+          cd artifact && sha256sum -c "$ASSET.sha256"
+
+      - name: Create GitHub Release
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          if [ "$GITHUB_REF_TYPE" != "tag" ]; then TAG="linux-v7.5.4"; fi
+          gh release create "$TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Telegram Desktop MCP — Linux x64 (7.5.4)" \
+            --notes-file docs/release-notes-linux-7.5.4.md \
+            "artifact/$ASSET" "artifact/$ASSET.sha256"
