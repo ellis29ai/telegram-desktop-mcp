@@ -1,5 +1,7 @@
 English | [简体中文](README.zh-CN.md)
 
+> **Ellis Linux fork / attribution:** This repository is a Linux-focused fork of [k1024k/telegram-desktop-mcp](https://github.com/k1024k/telegram-desktop-mcp), which applies a patch series to [telegramdesktop/tdesktop](https://github.com/telegramdesktop/tdesktop) at commit `be80088b699f1e9e3f1a1c1f9cc7302d97978441` (Telegram Desktop 7.5.4). The Ellis changes are the GitHub Actions Linux x64 build in `.github/workflows/linux-build.yml`, Linux packaging/artifact checksums, documentation, and the restricted `ellis-profile/` example configuration. The MCP control channel and sidecar originate from the k1024k project; Telegram Desktop itself originates from the tdesktop project. This derivative work is distributed under **GPL-3.0**; see `LICENSE`. Build with the **Linux x64 Release build** workflow (`workflow_dispatch`) or follow [`docs/linux-build.md`](docs/linux-build.md). The workflow checks out the pinned tdesktop commit, applies `patches/tdesktop/*.patch`, builds the official `centos_env` Docker image, compiles Release with auto-update/crash reports disabled, and uploads a `.tar.gz` plus SHA-256 file as a GitHub Actions artifact.
+
 # Telegram Desktop MCP
 
 A Model Context Protocol (MCP) bridge for a locally running Telegram Desktop

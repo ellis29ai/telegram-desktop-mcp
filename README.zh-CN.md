@@ -1,5 +1,7 @@
 [English](README.md) | 简体中文
 
+> **Ellis Linux 派生版 / 来源说明：** 本仓库是 [k1024k/telegram-desktop-mcp](https://github.com/k1024k/telegram-desktop-mcp) 的 Linux 方向派生版；上游项目将补丁系列应用于 [telegramdesktop/tdesktop](https://github.com/telegramdesktop/tdesktop) 的 `be80088b699f1e9e3f1a1c1f9cc7302d97978441` 提交（Telegram Desktop 7.5.4）。Ellis 的改动包括 `.github/workflows/linux-build.yml` 中的 GitHub Actions Linux x64 构建、Linux 打包与校验和、文档，以及受限的 `ellis-profile/` 示例配置。MCP 控制通道与 sidecar 来自 k1024k 项目，Telegram Desktop 本体来自 tdesktop 项目。本派生作品以 **GPL-3.0** 分发，见 `LICENSE`。可通过 **Linux x64 Release build** workflow（`workflow_dispatch`）构建，或按 [`docs/linux-build.md`](docs/linux-build.md) 手动构建。Workflow 会检出钉死的上游提交、应用 `patches/tdesktop/*.patch`、构建官方 `centos_env` Docker 镜像、以 Release 模式编译（禁用自动更新与崩溃报告），并上传 `.tar.gz` 与 SHA-256 文件作为 GitHub Actions artifact。
+
 # Telegram Desktop MCP
 
 本地 Telegram Desktop 客户端的 Model Context Protocol (MCP) 桥接，由两部分组成：

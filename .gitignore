@@ -25,3 +25,10 @@ _tdesktop_full.diff
 sidecar/contact_aliases.json
 sidecar/passkey_soft_state.json
 sidecar/*_state.json
+
+# Ellis local runtime secrets/artifacts
+ellis-profile/sidecar.env
+ellis-profile/token
+telegram-desktop-mcp-*-linux-x64.tar.gz
+telegram-desktop-mcp-*-linux-x64.tar.gz.sha256
+/package/
