@@ -61,6 +61,9 @@ jobs:
           git config user.name "Linux CI"
           git am -3 "$GITHUB_WORKSPACE"/patches/tdesktop/*.patch
           # Patch 0001 updates the cmake submodule pointer; sync submodules.
+          # cmake submodule pointer in patch 0001 is unreachable upstream; keep base cmake
+          git checkout $TDESKTOP_BASE -- cmake || true
+          git submodule update --init --recursive -- cmake || git -C cmake checkout e2dddf0093534fc458b9d31ea34b6a9a6c0c1be2 || true
           git submodule update --init --recursive
           git log --oneline -35
 
